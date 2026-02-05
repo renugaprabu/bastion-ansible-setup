@@ -1,0 +1,14 @@
+- name: Basic server setup
+  hosts: targets
+  become: yes
+
+  tasks:
+    - name: Install basic tools
+      apt:
+        name:
+          - git
+          - curl
+          - vim
+        state: present
+        update_cache: yes
+
